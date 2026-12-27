@@ -36,15 +36,47 @@ if not api_key:
 st.markdown("""
 <style>
 
+/* Default Theme Variables */
+:root {
+    color-scheme: light dark;
+}
+
+/* Light Mode */
+@media (prefers-color-scheme: light) {
+
+    :root {
+        --main-text: #000000;
+        --secondary-text: #475569;
+        --main-bg: #f1f5f9;
+        --card-bg: rgba(255,255,255,0.85);
+        --chat-bg: #ffffff;
+        --input-bg: #ffffff;
+        --border-color: #cbd5e1;
+        --footer-color: #64748b;
+    }
+
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+
+    :root {
+        --main-text: #ffffff;
+        --secondary-text: #cbd5e1;
+        --main-bg: #0f172a;
+        --card-bg: rgba(30,41,59,0.85);
+        --chat-bg: #1e293b;
+        --input-bg: #ffffff;
+        --border-color: #475569;
+        --footer-color: #94a3b8;
+    }
+
+}
+
 /* Main Background */
 .stApp {
-    background: linear-gradient(
-        135deg,
-        #0f172a,
-        #111827,
-        #172554
-    );
-    color: #ffffff;
+    background: var(--main-bg);
+    color: var(--main-text);
 }
 
 /* Hide Header */
@@ -56,6 +88,15 @@ header {
 .block-container {
     padding-top: 2rem;
     max-width: 1100px;
+}
+
+/* General Text */
+.stApp p,
+.stApp label,
+.stApp h1,
+.stApp h2,
+.stApp h3 {
+    color: var(--main-text);
 }
 
 /* Logo */
@@ -88,19 +129,15 @@ header {
 /* Subtitle */
 .subtitle {
     text-align: center;
-    color: #94a3b8;
+    color: var(--secondary-text);
     font-size: 16px;
     margin-bottom: 30px;
 }
 
 /* Welcome Card */
 .welcome {
-    background: linear-gradient(
-        120deg,
-        rgba(56,189,248,0.12),
-        rgba(129,140,248,0.12)
-    );
-    border: 1px solid rgba(129,140,248,0.35);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
     padding: 25px;
     text-align: center;
@@ -109,11 +146,11 @@ header {
 }
 
 .welcome h2 {
-    color: #e0f2fe;
+    color: var(--main-text);
 }
 
 .welcome p {
-    color: #cbd5e1;
+    color: var(--secondary-text);
 }
 
 /* Fade Animation */
@@ -130,8 +167,8 @@ header {
 
 /* Chat Messages */
 [data-testid="stChatMessage"] {
-    background: rgba(30, 41, 59, 0.75);
-    border: 1px solid rgba(148,163,184,0.15);
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
     border-radius: 15px;
     padding: 15px;
     margin-bottom: 12px;
@@ -139,14 +176,16 @@ header {
 }
 
 /* Chat Message Text */
-[data-testid="stChatMessage"] p {
-    color: #f1f5f9;
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span {
+    color: var(--main-text);
 }
 
 /* Chat Input Container */
 [data-testid="stChatInput"] {
-    background: rgba(15, 23, 42, 0.95);
-    border: 1px solid #475569;
+    background: var(--input-bg);
+    border: 1px solid var(--border-color);
     border-radius: 16px;
     transition: all 0.3s ease;
 }
@@ -155,15 +194,15 @@ header {
 [data-testid="stChatInput"] textarea {
     color: #000000 !important;
     -webkit-text-fill-color: #000000 !important;
-    caret-color: #38bdf8 !important;
+    caret-color: #2563eb !important;
     background-color: transparent !important;
     font-size: 16px !important;
 }
 
 /* Placeholder */
 [data-testid="stChatInput"] textarea::placeholder {
-    color: #94a3b8 !important;
-    -webkit-text-fill-color: #94a3b8 !important;
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
     opacity: 1 !important;
 }
 
@@ -175,17 +214,20 @@ header {
 
 /* Chat Input Button */
 [data-testid="stChatInput"] button {
-    color: #38bdf8 !important;
+    color: #2563eb !important;
 }
 
 /* Sidebar */
 [data-testid="stSidebar"] {
-    background: #0b1120;
+    background: var(--main-bg);
 }
 
 /* Sidebar Text */
-[data-testid="stSidebar"] p {
-    color: #cbd5e1;
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: var(--main-text);
 }
 
 /* Buttons */
@@ -209,7 +251,7 @@ header {
 /* Footer */
 .footer {
     text-align: center;
-    color: #64748b;
+    color: var(--footer-color);
     font-size: 13px;
     margin-top: 50px;
     padding: 15px;
@@ -218,9 +260,15 @@ header {
 /* Status */
 .status {
     text-align: center;
-    color: #4ade80;
+    color: #16a34a;
     font-size: 13px;
     margin-bottom: 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+    .status {
+        color: #4ade80;
+    }
 }
 
 </style>
