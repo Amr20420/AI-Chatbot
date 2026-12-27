@@ -20,11 +20,10 @@ st.set_page_config(
 
 load_dotenv()
 
-api_key = (
-    st.secrets.get("GEMINI_API_KEY")
-    if "GEMINI_API_KEY" in st.secrets
-    else os.getenv("GEMINI_API_KEY")
-)
+api_key = os.getenv("GEMINI_API_KEY")
+
+if "GEMINI_API_KEY" in st.secrets:
+    api_key = st.secrets["GEMINI_API_KEY"]
 
 if not api_key:
     st.error("Gemini API Key not found!")
@@ -45,10 +44,10 @@ st.markdown("""
         #111827,
         #172554
     );
-    color: white;
+    color: #ffffff;
 }
 
-/* Hide Streamlit Header */
+/* Hide Header */
 header {
     visibility: hidden;
 }
@@ -62,9 +61,9 @@ header {
 /* Logo */
 .logo {
     text-align: center;
-    font-size: 38px;
+    font-size: 42px;
     font-weight: 900;
-    letter-spacing: 4px;
+    letter-spacing: 5px;
     background: linear-gradient(
         90deg,
         #38bdf8,
@@ -90,8 +89,8 @@ header {
 .subtitle {
     text-align: center;
     color: #94a3b8;
-    font-size: 15px;
-    margin-bottom: 35px;
+    font-size: 16px;
+    margin-bottom: 30px;
 }
 
 /* Welcome Card */
@@ -139,9 +138,63 @@ header {
     animation: fadeIn 0.5s ease;
 }
 
+/* Chat Message Text */
+[data-testid="stChatMessage"] p {
+    color: #f1f5f9;
+}
+
+/* Chat Input Container */
+[data-testid="stChatInput"] {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid #475569;
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+/* Chat Input Text */
+[data-testid="stChatInput"] textarea {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    caret-color: #38bdf8 !important;
+    background-color: transparent !important;
+    font-size: 16px !important;
+}
+
+/* Placeholder */
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* Input Focus */
+[data-testid="stChatInput"]:focus-within {
+    border: 1px solid #818cf8;
+    box-shadow: 0 0 15px rgba(129,140,248,0.25);
+}
+
+/* Chat Input Button */
+[data-testid="stChatInput"] button {
+    color: #38bdf8 !important;
+}
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #0b1120;
+}
+
+/* Sidebar Text */
+[data-testid="stSidebar"] p {
+    color: #cbd5e1;
+}
+
 /* Buttons */
 .stButton button {
-    background: linear-gradient(90deg, #2563eb, #7c3aed);
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #7c3aed
+    );
     color: white;
     border: none;
     border-radius: 10px;
@@ -151,17 +204,6 @@ header {
 .stButton button:hover {
     transform: scale(1.04);
     box-shadow: 0 0 15px #6366f1;
-}
-
-/* Chat Input */
-[data-testid="stChatInput"] {
-    border: 1px solid #475569;
-    border-radius: 15px;
-}
-
-/* Sidebar */
-[data-testid="stSidebar"] {
-    background: #0b1120;
 }
 
 /* Footer */
@@ -185,47 +227,11 @@ header {
 """, unsafe_allow_html=True)
 
 # -----------------------------
-# 4. Sidebar
-# -----------------------------
-
-with st.sidebar:
-
-    st.markdown("## 🤖 AMR AI")
-
-    st.markdown("---")
-
-    st.markdown("### 👨‍💻 Developer")
-
-    st.markdown("**Amr Mahmoud**")
-
-    st.write("Mechatronics Engineer")
-
-    st.write("AI & Machine Learning Developer")
-
-    st.markdown("---")
-
-    st.markdown("### 🚀 Technologies")
-
-    st.write("🐍 Python")
-    st.write("⚡ Streamlit")
-    st.write("🧠 Google Gemini API")
-
-    st.markdown("---")
-
-    if st.button("🗑️ Clear Chat", use_container_width=True):
-        st.session_state.messages = []
-        st.rerun()
-
-    st.markdown("---")
-
-    st.caption("Developed by Amr Mahmoud")
-
-# -----------------------------
-# 5. Main Header
+# 4. Main Header
 # -----------------------------
 
 st.markdown(
-    '<div class="logo">AMR MAHMOUD</div>',
+    '<div class="logo">AMR</div>',
     unsafe_allow_html=True
 )
 
@@ -235,22 +241,24 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="status">● Gemini AI Assistant</div>',
+    '<div class="status">● AI Assistant Online</div>',
     unsafe_allow_html=True
 )
 
 # -----------------------------
-# 6. Welcome Section
+# 5. Initialize Messages
 # -----------------------------
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+# Welcome Section
+
 if not st.session_state.messages:
 
     st.markdown("""
     <div class="welcome">
-        <h2>👋 Welcome to Amr AI</h2>
+        <h2>👋 Welcome to Amr Assistant AI</h2>
         <p>
             Your intelligent AI assistant is ready.
             Ask questions, explore ideas, and learn something new!
@@ -259,22 +267,25 @@ if not st.session_state.messages:
     """, unsafe_allow_html=True)
 
 # -----------------------------
-# 7. Display Chat History
+# 6. Display Chat History
 # -----------------------------
 
 for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
-
         st.markdown(message["content"])
 
 # -----------------------------
-# 8. User Input
+# 7. User Input & Gemini Response
 # -----------------------------
 
-question = st.chat_input("💬 Ask Amr AI anything...")
+question = st.chat_input(
+    "💬 Ask Amr AI Assistant anything..."
+)
 
 if question:
+
+    # Save User Message
 
     st.session_state.messages.append({
         "role": "user",
@@ -285,7 +296,7 @@ if question:
 
     try:
 
-        # Prepare conversation history
+        # Prepare Conversation History
 
         history = [
             {
@@ -297,7 +308,7 @@ if question:
 
         # Generate Gemini Response
 
-        with st.spinner("✨ Amr AI is thinking..."):
+        with st.spinner("✨ Amr AI Assistant is thinking..."):
 
             response = client.models.generate_content(
                 model="gemini-3.5-flash-lite",
@@ -306,12 +317,12 @@ if question:
 
         answer = response.text or "No response received."
 
+        # Save Assistant Response
+
         st.session_state.messages.append({
             "role": "assistant",
             "content": answer
         })
-
-        st.rerun()
 
     except Exception as error:
 
@@ -321,14 +332,16 @@ if question:
 
         client.close()
 
+    st.rerun()
+
 # -----------------------------
 # 9. Footer
 # -----------------------------
 
 st.markdown("""
 <div class="footer">
-    © 2026 AMR MAHMOUD |
-    AI & Machine Learning Developer
+    © 2026 AMR AI Assistant | Mechatronics Engineer
+    Mechatronics Engineer | AI & Machine Learning Developer
     <br>
     Built with Python, Streamlit & Gemini AI
 </div>
