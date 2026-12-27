@@ -20,10 +20,11 @@ st.set_page_config(
 
 load_dotenv()
 
-api_key = os.getenv("GEMINI_API_KEY")
-
-if not api_key and "GEMINI_API_KEY" in st.secrets:
-    api_key = st.secrets["GEMINI_API_KEY"]
+api_key = (
+    st.secrets.get("GEMINI_API_KEY")
+    if "GEMINI_API_KEY" in st.secrets
+    else os.getenv("GEMINI_API_KEY")
+)
 
 if not api_key:
     st.error("Gemini API Key not found!")
