@@ -307,10 +307,6 @@ if not st.session_state.messages:
     st.markdown("""
     <div class="welcome">
         <h2>👋 Welcome to Amr AI Assistant</h2>
-        <p>
-            Your intelligent AI assistant is ready.
-            Ask questions, explore ideas, and learn something new!
-        </p>
     </div>
     """, unsafe_allow_html=True)
 
