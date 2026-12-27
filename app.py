@@ -153,8 +153,8 @@ header {
 
 /* Chat Input Text */
 [data-testid="stChatInput"] textarea {
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
     caret-color: #38bdf8 !important;
     background-color: transparent !important;
     font-size: 16px !important;
@@ -236,7 +236,7 @@ st.markdown(
 )
 
 st.markdown(
-    '<div class="subtitle">AI Chatbot | Powered by Google Gemini</div>',
+    '<div class="subtitle">AI Chatbot</div>',
     unsafe_allow_html=True
 )
 
@@ -258,7 +258,7 @@ if not st.session_state.messages:
 
     st.markdown("""
     <div class="welcome">
-        <h2>👋 Welcome to Amr Assistant AI</h2>
+        <h2>👋 Welcome to Amr AI Assistant</h2>
         <p>
             Your intelligent AI assistant is ready.
             Ask questions, explore ideas, and learn something new!
@@ -340,7 +340,7 @@ if question:
 
 st.markdown("""
 <div class="footer">
-    © 2026 AMR AI Assistant | Mechatronics Engineer
+    © 2026 AMR AI Assistant
     Mechatronics Engineer | AI & Machine Learning Developer
     <br>
     Built with Python, Streamlit & Gemini AI
